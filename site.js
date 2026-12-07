@@ -87,10 +87,58 @@ teaserPicker.addEventListener("click", (event) => {
   }
 });
 
+const robotGallery = document.querySelector("#hardware");
+const robotPicker = robotGallery.querySelector(".robot-picker");
+const robotCards = robotGallery.querySelectorAll(".robot-task");
+
+robotPicker.addEventListener("click", (event) => {
+  const choice = event.target.closest("button[data-target]");
+  if (!choice) return;
+  for (const card of robotCards) {
+    const active = card.id === choice.dataset.target;
+    card.dataset.featured = String(active);
+    if (!active) card.querySelector("video").pause();
+  }
+  for (const button of robotPicker.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button === choice));
+  }
+});
+
+robotGallery.addEventListener("click", (event) => {
+  const link = event.target.closest("a[data-recording]");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const card = link.closest(".robot-task");
+  const video = card.querySelector("video");
+  if (video.src !== link.href) {
+    video.poster = link.href.replace(/\.mp4$/, ".jpg");
+    video.src = link.href;
+    for (const other of card.querySelectorAll("[data-recording]")) {
+      if (other === link) other.setAttribute("aria-current", "true");
+      else other.removeAttribute("aria-current");
+    }
+  }
+  video.play().catch(() => {});
+});
+
+// Only one physical recording plays at a time when comparing tasks.
+robotGallery.addEventListener("play", (event) => {
+  for (const video of robotGallery.querySelectorAll("video")) {
+    if (video !== event.target) video.pause();
+  }
+}, true);
+
+robotPicker.hidden = false;
 document.documentElement.classList.add("adapted");
 teaserPicker.hidden = false;
 cameraPicker.hidden = false;
 showEvent();
-if (!reducedMotion.matches) {
-  teaser.play().catch(() => {});
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      observer.disconnect();
+      teaser.play().catch(() => {});
+    }
+  }, { threshold: 0.5 });
+  observer.observe(teaser);
 }

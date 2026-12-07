@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Think Slow, Act Fast: Teleoperation with Slow Frontier Agents for Dynamic Manipulation</title>
-  <meta name="description" content="How can a slow agent teach a robot to catch a moving ball? Explore simulated demonstrations, policy distillation, and a physical Piper trajectory replay.">
-  <meta property="og:title" content="Think Slow, Act Fast: Teleoperation with Slow Frontier Agents for Dynamic Manipulation">
-  <meta property="og:description" content="Pause a simulated world for a frontier agent, then teach a robot policy from the resulting demonstrations.">
+  <title>Think Slow, Act Fast: Distilling Slow Frontier Agents for Dynamic Manipulation</title>
+  <meta name="description" content="Think Slow, Act Fast learns real-time robot policies from 20 agent demonstrations per task. Watch the physical PiPER catch a rolling ball, toss a cube, and catch a bouncing ball.">
+  <meta property="og:title" content="Think Slow, Act Fast: Distilling Slow Frontier Agents for Dynamic Manipulation">
+  <meta property="og:description" content="A frontier agent demonstrates dynamic tasks in frozen simulation. Its distilled policy runs on a physical PiPER arm. Watch the recordings and explore the results.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/teaser.jpg">
+  <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/real-tasks.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%232e4d80'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23aad9e8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
 </head>
 <body id="top">
-  <a class="skip" href="#demos">Skip to demonstrations</a>
+  <a class="skip" href="#hardware">Skip to real robot videos</a>
   <header class="masthead wrap">
     <a class="wordmark" href="#top">Think Slow, Act Fast</a>
     <nav aria-label="Page navigation">
-      <a href="#overview">Overview</a><a href="#method">Method</a><a href="#demos">Demos</a><a href="#hardware">Hardware</a>
+      <a href="#hardware">Robot videos</a><a href="#overview">Overview</a><a href="#results">Results</a><a href="#method">Method</a><a href="#demos">Simulation</a>
     </nav>
   </header>
   <main>
     <section class="hero wrap" aria-labelledby="paper-title">
       <h1 id="paper-title"><span class="display">Think Slow, Act Fast:</span>
-        <span class="subtitle">Teleoperation with Slow Frontier Agents for Dynamic Manipulation</span></h1>
+        <span class="subtitle">Distilling Slow Frontier Agents for Dynamic Manipulation</span></h1>
       <p class="authors"><span>Yu Chan<sup>*</sup>,</span> <span>Shao-Xiang Yuan<sup>*</sup>,</span> <span>Wen-Ai Ho<sup>*</sup>,</span> <span>Chen-Yu Lin,</span> <span>Shao-Hua Sun</span></p>
       <p class="affiliation">NTU Robot Learning Lab</p>
       <p class="contribution">* Equal contribution.</p>
@@ -34,42 +34,110 @@
       </ul>
     </section>
 
-    <figure class="teaser wrap">
-      <div class="teaser-labels" aria-hidden="true"><span>Rolling ball</span><span>Basket catch</span><span>Cube toss</span></div>
-      <div class="teaser-picker" role="group" aria-label="Featured task" hidden>
-        <button type="button" data-panel="left" aria-pressed="true">Rolling ball</button>
-        <button type="button" data-panel="center" aria-pressed="false">Basket catch</button>
-        <button type="button" data-panel="right" aria-pressed="false">Cube toss</button>
+    <section id="hardware" class="robot-gallery wrap paper-section" aria-labelledby="hardware-title">
+      <h2 id="hardware-title">Real robot videos</h2>
+      <p class="section-lead">Watch the AgileX PiPER perform all three tasks. These iPhone recordings play at real speed.</p>
+      <div class="robot-picker" role="group" aria-label="Choose a real robot task" hidden>
+        <button type="button" data-target="real-rolling-ball" aria-pressed="true">Rolling Ball</button>
+        <button type="button" data-target="real-moving-basket" aria-pressed="false">Moving Basket</button>
+        <button type="button" data-target="real-bouncing-ball" aria-pressed="false">Bouncing Ball</button>
       </div>
-      <video id="teaser-film" data-panel="left" width="864" height="200" controls muted loop playsinline preload="metadata" src="media/teaser.mp4" poster="media/teaser.jpg" aria-label="Simulated rolling-ball interception, basket catch, and cube toss at half speed" aria-describedby="teaser-caption">
-        <a href="media/teaser.mp4">Download the three-task teaser</a>
-      </video>
-      <figcaption id="teaser-caption"><strong>A frontier agent teleoperates a simulated arm.</strong> The world pauses while the agent chooses its next move. The demonstrations play at half speed.</figcaption>
-    </figure>
+      <div class="robot-grid">
+        <article class="robot-task" id="real-rolling-ball" data-featured="true">
+          <h3>Rolling Ball</h3>
+          <video width="720" height="1280" controls playsinline muted preload="none" src="media/real-rolling-ball.mp4" poster="media/real-rolling-ball.jpg" aria-label="Rolling Ball on the physical PiPER arm">
+            <a href="media/real-rolling-ball.mp4">Download the Rolling Ball recording</a>
+          </video>
+          <p>Catch and lift a ball rolling across the tabletop at about 60 cm/s.</p>
+          <div class="recordings" role="group" aria-label="Rolling Ball recordings">
+            <a href="media/real-rolling-ball.mp4" data-recording aria-current="true">Short clip · 3 s</a>
+            <a href="media/real-rolling-ball-long.mp4" data-recording>Long clip · 9 s</a>
+          </div>
+        </article>
+        <article class="robot-task" id="real-moving-basket" data-featured="false">
+          <h3>Moving Basket</h3>
+          <video width="720" height="1280" controls playsinline muted preload="none" src="media/real-moving-basket.mp4" poster="media/real-moving-basket.jpg" aria-label="Moving Basket on the physical PiPER arm">
+            <a href="media/real-moving-basket.mp4">Download the Moving Basket recording</a>
+          </video>
+          <p>Toss a cube into a basket moving along a circular path.</p>
+          <div class="recordings" role="group" aria-label="Moving Basket recordings">
+            <a href="media/real-moving-basket.mp4" data-recording aria-current="true">Short clip · 6 s</a>
+            <a href="media/real-moving-basket-long.mp4" data-recording>Long clip · 11 s</a>
+          </div>
+        </article>
+        <article class="robot-task" id="real-bouncing-ball" data-featured="false">
+          <h3>Bouncing Ball</h3>
+          <video width="720" height="1280" controls playsinline muted preload="none" src="media/real-bouncing-ball.mp4" poster="media/real-bouncing-ball.jpg" aria-label="Bouncing Ball on the physical PiPER arm">
+            <a href="media/real-bouncing-ball.mp4">Download the Bouncing Ball recording</a>
+          </video>
+          <p>Catch and retain the ball in the handheld basket before its second contact with the table.</p>
+        </article>
+      </div>
+    </section>
 
     <section id="overview" class="overview paper-section" aria-labelledby="overview-title">
       <div class="reading-width">
         <h2 id="overview-title">Overview</h2>
-        <p>A rolling ball can pass the gripper while a frontier agent is still deciding where to move. We reconstruct the task in simulation and pause its clock at each decision. The agent can then choose where to intercept the ball, when to close the gripper, and how to lift it. In simulation time, these actions form a continuous demonstration that a faster robot policy can imitate.</p>
+        <p>A ball rolling at 60 cm/s can cross the table before a frontier agent finishes a single decision. Think Slow, Act Fast (TSAF) lets the agent demonstrate at its own pace. Starting with a short recording of the scene and object motion, a coding agent reconstructs the task in MuJoCo. The simulator freezes while the demonstrator reasons and advances for as long as the demonstrator requests.</p>
+        <p>From 20 successful agent demonstrations per task, we generate 1,000 training trajectories per task and distill them into a policy that acts from cameras and robot joint state. This lets the physical arm respond to moving objects in real time, without expert human demonstrations or a task-specific reward.</p>
       </div>
+    </section>
+
+    <section id="results" class="results wrap paper-section" aria-labelledby="results-title">
+      <h2 id="results-title">Real-world results</h2>
+      <p class="section-lead">The distilled policy caught and lifted the rolling ball in <strong>15 of 20</strong> trials, landed the cube in the moving basket in <strong>13 of 20</strong>, and caught the bouncing ball in <strong>9 of 20</strong>.</p>
+      <div class="table-scroll" role="region" aria-label="Real-world success rates" tabindex="0">
+        <table>
+          <caption>Success on the physical robot over 20 trials per method and task (Table I).</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Rolling Ball</th><th scope="col">Moving Basket</th><th scope="col">Bouncing Ball</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Direct agentic control</th><td>0%</td><td>0%</td><td>0%</td></tr>
+            <tr><th scope="row">Agentic RL (1× token budget)</th><td>0%</td><td>50%</td><td>0%</td></tr>
+            <tr><th scope="row">Agentic RL (3× token budget)</th><td>0%</td><td>5%</td><td>0%</td></tr>
+            <tr><th scope="row">TSAF without augmentation</th><td>50%</td><td>45%</td><td>20%</td></tr>
+            <tr><th scope="row">TSAF without background patching</th><td>70%</td><td>45%</td><td>0%</td></tr>
+            <tr class="ours"><th scope="row">TSAF (full method)</th><td>75%</td><td>65%</td><td>45%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="result-note">Background patching made the largest difference on Bouncing Ball. Replacing static pixels in the camera views with the simulated background raised success from 0% to 45%.</p>
     </section>
 
     <section id="method" class="method wrap paper-section" aria-labelledby="method-title">
       <h2 id="method-title">Method</h2>
+      <figure class="method-figure">
+        <a href="media/framework.webp" aria-label="Open the full-size method diagram"><img src="media/framework.webp" width="1550" height="546" loading="lazy" alt="Five stages of TSAF: reconstruct the scene, demonstrate in frozen simulation, retarget trajectories, distill a flow policy, and deploy on hardware."></a>
+        <figcaption>The agent chooses how long the simulation advances between decisions. The timeline shows a rolling-ball demonstration with the agent’s reasoning time included and then removed.</figcaption>
+      </figure>
       <ol class="steps">
-        <li><h3>Reconstruct the motion</h3><p>We use camera recordings of the tabletop, robot, and moving objects to recreate the scene and object trajectories in MuJoCo.</p></li>
-        <li><h3>Pause for each decision</h3><p>The agent inspects the scene and chooses a motion. The simulator then advances the arm and object together until the next decision.</p></li>
-        <li><h3>Train the robot policy</h3><p>A flow-matching policy learns to predict joint and gripper commands from recent camera images and the robot’s own joint and gripper state.</p></li>
+        <li><h3>Reconstruct the task</h3><p>A coding agent uses calibrated camera recordings, robot geometry, and a task description to fit the workspace, camera views, and object motion in MuJoCo.</p></li>
+        <li><h3>Demonstrate with adaptive freezing</h3><p>Codex, powered by GPT-6.2 Astra, observes camera images and the object’s 3D position. It chooses the end-effector pose, gripper opening, and time until its next decision. The simulation pauses during reasoning, which took a median of 5.6 seconds per decision.</p></li>
+        <li><h3>Augment the trajectories</h3><p>We perturb the object’s path and retarget each successful arm motion to preserve the gripper’s pose relative to the object. Replaying the new motions expands 20 demonstrations to 1,000 trajectories per task.</p></li>
+        <li><h3>Distill a real-time policy</h3><p>A flow-matching policy reads three RGB views at two times 0.1 seconds apart, plus joint angles and gripper opening. It predicts 16 steps of joint and gripper targets at 30 Hz.</p></li>
+        <li><h3>Deploy on the robot</h3><p>Training accounts for 40–70 ms of camera delay and about 110 ms of inference latency. On the robot, we combine overlapping predictions and replace static background pixels with their simulated counterparts, preserving the real robot and moving objects.</p></li>
       </ol>
     </section>
 
     <section class="demos wrap paper-section" id="demos" aria-labelledby="demo-title">
       <div class="section-top">
         <h2 id="demo-title">Simulated demonstrations</h2>
+        <figure class="teaser">
+          <div class="teaser-labels" aria-hidden="true"><span>Rolling Ball</span><span>Bouncing Ball</span><span>Moving Basket</span></div>
+          <div class="teaser-picker" role="group" aria-label="Featured task" hidden>
+            <button type="button" data-panel="left" aria-pressed="true">Rolling Ball</button>
+            <button type="button" data-panel="center" aria-pressed="false">Bouncing Ball</button>
+            <button type="button" data-panel="right" aria-pressed="false">Moving Basket</button>
+          </div>
+          <video id="teaser-film" data-panel="left" width="864" height="200" controls muted loop playsinline preload="metadata" src="media/teaser.mp4" poster="media/teaser.jpg" aria-label="Simulated rolling-ball interception, basket catch, and cube toss at half speed" aria-describedby="teaser-caption">
+            <a href="media/teaser.mp4">Download the three-task teaser</a>
+          </video>
+          <figcaption id="teaser-caption"><strong>A frontier agent teleoperates a simulated arm.</strong> The world pauses while the agent chooses its next move. The demonstrations play at half speed.</figcaption>
+        </figure>
+
         <div class="task-links" aria-label="Choose a demonstration">
-          <a class="task active" aria-current="true" href="media/rolling-ball.mp4" data-demo="rolling-ball">Rolling ball</a>
-          <a class="task" href="media/basket-catch.mp4" data-demo="basket-catch">Basket catch</a>
-          <a class="task" href="media/cube-toss.mp4" data-demo="cube-toss">Cube toss</a>
+          <a class="task active" aria-current="true" href="media/rolling-ball.mp4" data-demo="rolling-ball">Rolling Ball</a>
+          <a class="task" href="media/basket-catch.mp4" data-demo="basket-catch">Bouncing Ball</a>
+          <a class="task" href="media/cube-toss.mp4" data-demo="cube-toss">Moving Basket</a>
         </div>
       </div>
       <figure class="demo-frame">
@@ -91,19 +159,16 @@
       </figure>
     </section>
 
-    <section id="hardware" class="hardware wrap paper-section" aria-labelledby="hardware-title">
-      <div class="hardware-copy">
-        <h2 id="hardware-title">Replay on the physical arm</h2>
-        <p>How closely does a simulated motion carry over to hardware? We replay a saved rolling-ball trajectory on an AgileX Piper arm at half speed and compare the motion across three camera views.</p>
-      </div>
+    <details class="replay wrap">
+      <summary>Compare a saved trajectory in simulation and on hardware</summary>
       <figure class="hardware-film">
         <video width="1440" height="792" controls muted loop playsinline preload="none" poster="media/hardware-replay.jpg" aria-label="Physical trajectory replay above a matching simulation replay at half speed">
           <source src="media/hardware-replay.mp4" type="video/mp4">
           <a href="media/hardware-replay.mp4">Download the hardware comparison</a>
         </video>
-        <figcaption>The top row shows the physical arm and the bottom row shows the simulation. Both follow the same saved commands.</figcaption>
+        <figcaption>The top row shows the physical arm and the bottom row shows the simulation. Both follow the same saved commands at half speed. This clip shows trajectory replay.</figcaption>
       </figure>
-    </section>
+    </details>
   </main>
   <footer class="wrap"><span>Think Slow, Act Fast</span><a href="https://github.com/brian4685380/think-slow-act-fast">Website source</a></footer>
 </body>
