@@ -9,21 +9,22 @@
   <meta property="og:description" content="A frontier agent demonstrates dynamic tasks in frozen simulation. Its distilled policy runs on a physical PiPER arm. Watch the recordings and explore the results.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/real-tasks.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%232e4d80'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23aad9e8'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#138a7b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23ffffff'/%3E%3Cg fill='%23d9891a'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23138a7b'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#hardware">Skip to real robot videos</a>
   <header class="masthead wrap">
-    <a class="wordmark" href="#top">Think Slow, Act Fast</a>
+    <a class="wordmark" href="#top"><span class="slow-name">Think Slow,</span> <span class="fast-name">Act Fast</span></a>
     <nav aria-label="Page navigation">
       <a href="#hardware">Robot videos</a><a href="#overview">Overview</a><a href="#results">Results</a><a href="#method">Method</a><a href="#demos">Simulation</a>
     </nav>
   </header>
   <main>
     <section class="hero wrap" aria-labelledby="paper-title">
-      <h1 id="paper-title"><span class="display">Think Slow, Act Fast:</span>
+      <h1 id="paper-title"><span class="display"><span class="title-part slow-name" data-phase="slow">Think Slow,</span> <span class="title-part fast-name" data-phase="fast">Act Fast:</span></span>
         <span class="subtitle">Distilling Slow Frontier Agents for Dynamic Manipulation</span></h1>
       <p class="authors"><span>Yu Chan<sup>*</sup>,</span> <span>Shao-Xiang Yuan<sup>*</sup>,</span> <span>Wen-Ai Ho<sup>*</sup>,</span> <span>Chen-Yu Lin,</span> <span>Shao-Hua Sun</span></p>
       <p class="affiliation">NTU Robot Learning Lab</p>
@@ -34,7 +35,7 @@
       </ul>
     </section>
 
-    <section id="hardware" class="robot-gallery wrap paper-section" aria-labelledby="hardware-title">
+    <section id="hardware" class="robot-gallery wrap paper-section" data-phase="fast" aria-labelledby="hardware-title">
       <h2 id="hardware-title">Real robot videos</h2>
       <p class="section-lead">Watch the AgileX PiPER perform all three tasks. These iPhone recordings play at real speed.</p>
       <div class="robot-picker" role="group" aria-label="Choose a real robot task" hidden>
@@ -75,15 +76,21 @@
       </div>
     </section>
 
-    <section id="overview" class="overview paper-section" aria-labelledby="overview-title">
-      <div class="reading-width">
-        <h2 id="overview-title">Overview</h2>
-        <p>A ball rolling at 60 cm/s can cross the table before a frontier agent finishes a single decision. Think Slow, Act Fast (TSAF) lets the agent demonstrate at its own pace. Starting with a short recording of the scene and object motion, a coding agent reconstructs the task in MuJoCo. The simulator freezes while the demonstrator reasons and advances for as long as the demonstrator requests.</p>
-        <p>From 20 successful agent demonstrations per task, we generate 1,000 training trajectories per task and distill them into a policy that acts from cameras and robot joint state. This lets the physical arm respond to moving objects in real time, without expert human demonstrations or a task-specific reward.</p>
+    <section id="overview" class="overview wrap paper-section" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      <div class="overview-grid">
+        <div class="phase-panel" data-phase="slow">
+          <h3 class="phase-heading"><strong>Think Slow</strong> <span>in a world that can wait</span></h3>
+          <p>A ball rolling at 60 cm/s can cross the table before a frontier agent finishes a single decision. Think Slow, Act Fast (TSAF) lets the agent demonstrate at its own pace. Starting with a short recording of the scene and object motion, a coding agent reconstructs the task in MuJoCo. The simulator freezes while the demonstrator reasons and advances for as long as the demonstrator requests.</p>
+        </div>
+        <div class="phase-panel" data-phase="fast">
+          <h3 class="phase-heading"><strong>Act Fast</strong> <span>in a world that never waits</span></h3>
+          <p>From 20 successful agent demonstrations per task, we generate 1,000 training trajectories per task and distill them into a policy that acts from cameras and robot joint state. This lets the physical arm respond to moving objects in real time, without expert human demonstrations or a task-specific reward.</p>
+        </div>
       </div>
     </section>
 
-    <section id="results" class="results wrap paper-section" aria-labelledby="results-title">
+    <section id="results" class="results wrap paper-section" data-phase="fast" aria-labelledby="results-title">
       <h2 id="results-title">Real-world results</h2>
       <p class="section-lead">The distilled policy caught and lifted the rolling ball in <strong>15 of 20</strong> trials, landed the cube in the moving basket in <strong>13 of 20</strong>, and caught the bouncing ball in <strong>9 of 20</strong>.</p>
       <div class="table-scroll" role="region" aria-label="Real-world success rates" tabindex="0">
@@ -110,15 +117,15 @@
         <figcaption>The agent chooses how long the simulation advances between decisions. The timeline shows a rolling-ball demonstration with the agent’s reasoning time included and then removed.</figcaption>
       </figure>
       <ol class="steps">
-        <li><h3>Reconstruct the task</h3><p>A coding agent uses calibrated camera recordings, robot geometry, and a task description to fit the workspace, camera views, and object motion in MuJoCo.</p></li>
-        <li><h3>Demonstrate with adaptive freezing</h3><p>Codex, powered by GPT-6.2 Astra, observes camera images and the object’s 3D position. It chooses the end-effector pose, gripper opening, and time until its next decision. The simulation pauses during reasoning, which took a median of 5.6 seconds per decision.</p></li>
-        <li><h3>Augment the trajectories</h3><p>We perturb the object’s path and retarget each successful arm motion to preserve the gripper’s pose relative to the object. Replaying the new motions expands 20 demonstrations to 1,000 trajectories per task.</p></li>
-        <li><h3>Distill a real-time policy</h3><p>A flow-matching policy reads three RGB views at two times 0.1 seconds apart, plus joint angles and gripper opening. It predicts 16 steps of joint and gripper targets at 30 Hz.</p></li>
-        <li><h3>Deploy on the robot</h3><p>Training accounts for 40–70 ms of camera delay and about 110 ms of inference latency. On the robot, we combine overlapping predictions and replace static background pixels with their simulated counterparts, preserving the real robot and moving objects.</p></li>
+        <li data-phase="slow"><h3><span class="step-number" aria-hidden="true">1</span>Reconstruct the task</h3><p>A coding agent uses calibrated camera recordings, robot geometry, and a task description to fit the workspace, camera views, and object motion in MuJoCo.</p></li>
+        <li data-phase="slow"><h3><span class="step-number" aria-hidden="true">2</span>Demonstrate with adaptive freezing</h3><p>Codex, powered by GPT-6.2 Astra, observes camera images and the object’s 3D position. It chooses the end-effector pose, gripper opening, and time until its next decision. The simulation pauses during reasoning, which took a median of 5.6 seconds per decision.</p></li>
+        <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">3</span>Augment the trajectories</h3><p>We perturb the object’s path and retarget each successful arm motion to preserve the gripper’s pose relative to the object. Replaying the new motions expands 20 demonstrations to 1,000 trajectories per task.</p></li>
+        <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">4</span>Distill a real-time policy</h3><p>A flow-matching policy reads three RGB views at two times 0.1 seconds apart, plus joint angles and gripper opening. It predicts 16 steps of joint and gripper targets at 30 Hz.</p></li>
+        <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">5</span>Deploy on the robot</h3><p>Training accounts for 40–70 ms of camera delay and about 110 ms of inference latency. On the robot, we combine overlapping predictions and replace static background pixels with their simulated counterparts, preserving the real robot and moving objects.</p></li>
       </ol>
     </section>
 
-    <section class="demos wrap paper-section" id="demos" aria-labelledby="demo-title">
+    <section class="demos wrap paper-section" data-phase="slow" id="demos" aria-labelledby="demo-title">
       <div class="section-top">
         <h2 id="demo-title">Simulated demonstrations</h2>
         <figure class="teaser">
@@ -159,7 +166,7 @@
       </figure>
     </section>
 
-    <details class="replay wrap">
+    <details class="replay wrap" data-phase="fast">
       <summary>Compare a saved trajectory in simulation and on hardware</summary>
       <figure class="hardware-film">
         <video width="1440" height="792" controls muted loop playsinline preload="none" poster="media/hardware-replay.jpg" aria-label="Physical trajectory replay above a matching simulation replay at half speed">
@@ -170,6 +177,6 @@
       </figure>
     </details>
   </main>
-  <footer class="wrap"><span>Think Slow, Act Fast</span><a href="https://github.com/brian4685380/think-slow-act-fast">Website source</a></footer>
+  <footer class="wrap"><span class="wordmark"><span class="slow-name">Think Slow,</span> <span class="fast-name">Act Fast</span></span><a href="https://github.com/brian4685380/think-slow-act-fast">Website source</a></footer>
 </body>
 </html>
