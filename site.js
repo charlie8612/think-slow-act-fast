@@ -104,29 +104,27 @@ robotPicker.addEventListener("click", (event) => {
   }
 });
 
-robotGallery.addEventListener("click", (event) => {
-  const link = event.target.closest("a[data-recording]");
-  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const card = link.closest(".robot-task");
-  const video = card.querySelector("video");
-  if (video.src !== link.href) {
-    video.poster = link.href.replace(/\.mp4$/, ".jpg");
-    video.src = link.href;
-    for (const other of card.querySelectorAll("[data-recording]")) {
-      if (other === link) other.setAttribute("aria-current", "true");
-      else other.removeAttribute("aria-current");
-    }
-  }
-  video.play().catch(() => {});
-});
-
 // Only one physical recording plays at a time when comparing tasks.
 robotGallery.addEventListener("play", (event) => {
   for (const video of robotGallery.querySelectorAll("video")) {
     if (video !== event.target) video.pause();
   }
 }, true);
+
+const trialSpeedTemplate = document.querySelector("#trial-speed-control");
+for (const video of document.querySelectorAll("#trial-videos video")) {
+  const caption = video.closest("figure").querySelector("figcaption");
+  const control = trialSpeedTemplate.content.cloneNode(true);
+  const speed = control.querySelector("select");
+  speed.setAttribute("aria-label", caption.querySelector("h4").textContent + " playback speed");
+  speed.addEventListener("change", () => {
+    video.playbackRate = Number(speed.value);
+  });
+  video.addEventListener("ratechange", () => {
+    speed.value = String(video.playbackRate);
+  });
+  caption.append(control);
+}
 
 robotPicker.hidden = false;
 document.documentElement.classList.add("adapted");

@@ -11,8 +11,8 @@
   <meta property="og:image" content="https://charlie8612.github.io/think-slow-act-fast/media/real-tasks.jpg">
   <meta name="theme-color" content="#138a7b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23ffffff'/%3E%3Cg fill='%23d9891a'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23138a7b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=ablation-order">
+  <script src="site.js?v=trial-speed" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#hardware">Skip to real robot videos</a>
@@ -46,30 +46,22 @@
       <div class="robot-grid">
         <article class="robot-task" id="real-rolling-ball" data-featured="true">
           <h3>Rolling Ball</h3>
-          <video width="720" height="1280" controls playsinline muted preload="none" src="media/real-rolling-ball.mp4" poster="media/real-rolling-ball.jpg" aria-label="Rolling Ball on the physical PiPER arm">
-            <a href="media/real-rolling-ball.mp4">Download the Rolling Ball recording</a>
+          <video width="720" height="1280" controls playsinline muted preload="none" src="media/real-rolling-ball.mp4?v=watermark" poster="media/real-rolling-ball.jpg?v=watermark" aria-label="Rolling Ball on the physical PiPER arm">
+            <a href="media/real-rolling-ball.mp4?v=watermark">Download the Rolling Ball recording</a>
           </video>
           <p>Catch and lift a ball rolling across the tabletop at about 60 cm/s.</p>
-          <div class="recordings" role="group" aria-label="Rolling Ball recordings">
-            <a href="media/real-rolling-ball.mp4" data-recording aria-current="true">Short clip · 3 s</a>
-            <a href="media/real-rolling-ball-long.mp4" data-recording>Long clip · 9 s</a>
-          </div>
         </article>
         <article class="robot-task" id="real-moving-basket" data-featured="false">
           <h3>Moving Basket</h3>
-          <video width="720" height="1280" controls playsinline muted preload="none" src="media/real-moving-basket.mp4" poster="media/real-moving-basket.jpg" aria-label="Moving Basket on the physical PiPER arm">
-            <a href="media/real-moving-basket.mp4">Download the Moving Basket recording</a>
+          <video width="720" height="1280" controls playsinline muted preload="none" src="media/real-moving-basket.mp4?v=watermark" poster="media/real-moving-basket.jpg?v=watermark" aria-label="Moving Basket on the physical PiPER arm">
+            <a href="media/real-moving-basket.mp4?v=watermark">Download the Moving Basket recording</a>
           </video>
           <p>Toss a cube into a basket moving along a circular path.</p>
-          <div class="recordings" role="group" aria-label="Moving Basket recordings">
-            <a href="media/real-moving-basket.mp4" data-recording aria-current="true">Short clip · 6 s</a>
-            <a href="media/real-moving-basket-long.mp4" data-recording>Long clip · 11 s</a>
-          </div>
         </article>
         <article class="robot-task" id="real-bouncing-ball" data-featured="false">
           <h3>Bouncing Ball</h3>
-          <video width="720" height="1280" controls playsinline muted preload="none" src="media/real-bouncing-ball.mp4" poster="media/real-bouncing-ball.jpg" aria-label="Bouncing Ball on the physical PiPER arm">
-            <a href="media/real-bouncing-ball.mp4">Download the Bouncing Ball recording</a>
+          <video width="720" height="1280" controls playsinline muted preload="none" src="media/real-bouncing-ball.mp4?v=watermark" poster="media/real-bouncing-ball.jpg?v=watermark" aria-label="Bouncing Ball on the physical PiPER arm">
+            <a href="media/real-bouncing-ball.mp4?v=watermark">Download the Bouncing Ball recording</a>
           </video>
           <p>Catch and retain the ball in the handheld basket before its second contact with the table.</p>
         </article>
@@ -107,7 +99,48 @@
           </tbody>
         </table>
       </div>
-      <p class="result-note">Background patching made the largest difference on Bouncing Ball. Replacing static pixels in the camera views with the simulated background raised success from 0% to 45%.</p>
+      <section id="trial-videos" class="trial-videos" aria-labelledby="trial-videos-title">
+        <h3 id="trial-videos-title">Real-robot evaluation videos</h3>
+        <p class="section-lead">Each side-camera montage shows all 20 trials for the full TSAF method in Table I. Playback starts at real-time speed. Green marks successful trials and red marks failures.</p>
+        <nav class="trial-links" aria-label="Evaluation video by task">
+          <a href="#trials-rolling-ball">Rolling Ball</a>
+          <a href="#trials-moving-basket">Moving Basket</a>
+          <a href="#trials-bouncing-ball">Bouncing Ball</a>
+        </nav>
+        <template id="trial-speed-control">
+          <label class="trial-speed">Speed
+            <select>
+              <option value="0.25">¼×</option>
+              <option value="0.3333333333333333">⅓×</option>
+              <option value="0.5">½×</option>
+              <option value="0.75">¾×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.25">1.25×</option>
+              <option value="1.5">1.5×</option>
+              <option value="1.75">1.75×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+        </template>
+        <figure id="trials-rolling-ball" class="phase-panel">
+          <figcaption><h4 id="trials-rolling-title">Rolling Ball</h4><span>15 of 20 successful (75%)</span></figcaption>
+          <video width="1920" height="1080" controls playsinline muted preload="none" src="media/trials-rolling-ball.mp4?v=real-time" poster="media/trials-rolling-ball.jpg?v=real-time" aria-labelledby="trials-rolling-title">
+            <a href="media/trials-rolling-ball.mp4?v=real-time">Download the Rolling Ball evaluation video</a>
+          </video>
+        </figure>
+        <figure id="trials-moving-basket" class="phase-panel">
+          <figcaption><h4 id="trials-moving-title">Moving Basket</h4><span>13 of 20 successful (65%)</span></figcaption>
+          <video width="1920" height="1080" controls playsinline muted preload="none" src="media/trials-moving-basket.mp4?v=real-time" poster="media/trials-moving-basket.jpg?v=real-time" aria-labelledby="trials-moving-title">
+            <a href="media/trials-moving-basket.mp4?v=real-time">Download the Moving Basket evaluation video</a>
+          </video>
+        </figure>
+        <figure id="trials-bouncing-ball" class="phase-panel">
+          <figcaption><h4 id="trials-bouncing-title">Bouncing Ball</h4><span>9 of 20 successful (45%)</span></figcaption>
+          <video width="1920" height="1080" controls playsinline muted preload="none" src="media/trials-bouncing-ball.mp4?v=real-time" poster="media/trials-bouncing-ball.jpg?v=real-time" aria-labelledby="trials-bouncing-title">
+            <a href="media/trials-bouncing-ball.mp4?v=real-time">Download the Bouncing Ball evaluation video</a>
+          </video>
+        </figure>
+      </section>
     </section>
 
     <section id="method" class="method wrap paper-section" aria-labelledby="method-title">
@@ -123,6 +156,30 @@
         <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">4</span>Distill a real-time policy</h3><p>A flow-matching policy reads three RGB views at two times 0.1 seconds apart, plus joint angles and gripper opening. It predicts 16 steps of joint and gripper targets at 30 Hz.</p></li>
         <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">5</span>Deploy on the robot</h3><p>Training accounts for 40–70 ms of camera delay and about 110 ms of inference latency. On the robot, we combine overlapping predictions and replace static background pixels with their simulated counterparts, preserving the real robot and moving objects.</p></li>
       </ol>
+    </section>
+
+    <section id="ablation" class="ablation wrap paper-section" data-phase="fast" aria-labelledby="ablation-title">
+      <h2 id="ablation-title">Ablation studies</h2>
+      <div class="comparison-grid">
+        <article class="phase-panel">
+          <h3>Demonstration augmentation</h3>
+          <p>Adding retargeted trajectories improved real-robot success by <strong>25 percentage points</strong> on Rolling Ball, <strong>20</strong> on Moving Basket, and <strong>25</strong> on Bouncing Ball.</p>
+        </article>
+        <article class="phase-panel">
+          <h3>Background patching</h3>
+          <p>Using the simulated background raised success by <strong>5 percentage points</strong> on Rolling Ball and <strong>20</strong> on Moving Basket. Bouncing Ball gained the most, from <strong>0% to 45%</strong>.</p>
+        </article>
+      </div>
+
+      <figure class="freezing-analysis phase-panel" data-phase="slow" aria-labelledby="freezing-title">
+        <h3 id="freezing-title">Adaptive freezing intervals</h3>
+        <p>In simulation, the agent chose how long to execute each action before reasoning again. On Rolling Ball, adaptive intervals succeeded in <strong>11 of 20 attempts (55%)</strong> and used <strong>5.83 million tokens</strong> in total. The best fixed setting reached 60% at 0.30 s and used 6.63 million tokens.</p>
+        <div class="comparison-grid">
+          <img src="media/freezing-success.webp" width="1350" height="770" loading="lazy" alt="Rolling Ball success at fixed intervals from 0.02 to 0.50 seconds ranges from 35% to 60%. A dashed line marks the adaptive result at 55%.">
+          <img src="media/freezing-tokens.webp" width="1350" height="770" loading="lazy" alt="Rolling Ball token totals at fixed intervals range from 5.64 to 6.94 million. A dashed line marks the adaptive total at 5.83 million, below six of the seven fixed settings.">
+        </div>
+        <figcaption>Figure 4. Demonstration success and total token use across seven fixed execution intervals and the adaptive setting, with 20 attempts per setting.</figcaption>
+      </figure>
     </section>
 
     <section class="demos wrap paper-section" data-phase="slow" id="demos" aria-labelledby="demo-title">
@@ -165,17 +222,6 @@
         </figcaption>
       </figure>
     </section>
-
-    <details class="replay wrap" data-phase="fast">
-      <summary>Compare a saved trajectory in simulation and on hardware</summary>
-      <figure class="hardware-film">
-        <video width="1440" height="792" controls muted loop playsinline preload="none" poster="media/hardware-replay.jpg" aria-label="Physical trajectory replay above a matching simulation replay at half speed">
-          <source src="media/hardware-replay.mp4" type="video/mp4">
-          <a href="media/hardware-replay.mp4">Download the hardware comparison</a>
-        </video>
-        <figcaption>The top row shows the physical arm and the bottom row shows the simulation. Both follow the same saved commands at half speed. This clip shows trajectory replay.</figcaption>
-      </figure>
-    </details>
   </main>
   <footer class="wrap"><span class="wordmark"><span class="slow-name">Think Slow,</span> <span class="fast-name">Act Fast</span></span><a href="https://github.com/charlie8612/think-slow-act-fast">Website source</a></footer>
 </body>
